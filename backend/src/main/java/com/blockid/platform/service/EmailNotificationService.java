@@ -1,11 +1,20 @@
 package com.blockid.platform.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.util.List;
+import java.util.Map;
 
 @Service
 public class EmailNotificationService {
@@ -13,16 +22,34 @@ public class EmailNotificationService {
     @Autowired
     private JavaMailSender mailSender;
 
+    @Value("${brevo.api.key:}")
+    private String brevoApiKey;
+
+    @Value("${spring.mail.username:sathish.r.dev1610@gmail.com}")
+    private String senderEmail;
+
+    @Value("${app.frontend-url:http://localhost:8443}")
+    private String frontendBaseUrl;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final HttpClient httpClient = HttpClient.newHttpClient();
+
     @Async
     public void sendEmail(String toEmail, String subject, String content) {
         if (toEmail == null || toEmail.isBlank())
             return;
 
+        if (brevoApiKey != null && !brevoApiKey.isBlank()) {
+            sendViaBrevo(toEmail, subject, content);
+            return;
+        }
+
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
 
-            helper.setFrom("\"Identity Vault\" <sathish.r.dev1610@gmail.com>");
+            String fromAddr = (senderEmail != null && !senderEmail.isBlank()) ? senderEmail : "sathish.r.dev1610@gmail.com";
+            helper.setFrom("\"Identity Vault\" <" + fromAddr + ">");
             helper.setTo(toEmail);
             helper.setSubject(subject);
             helper.setText(content, true); // true indicates HTML
@@ -31,7 +58,40 @@ public class EmailNotificationService {
             System.out.println("\n[EMAIL 200 OK] Notification sent successfully to: " + toEmail + "\n");
         } catch (Exception e) {
             System.err.println("\n==== EMAIL FAILURE CAUGHT ====");
-            System.err.println("Make sure your App Password is correct in application.properties!");
+            System.err.println("Make sure your App Password is correct (or set BREVO_API_KEY on Render)!");
+            System.err.println("Error: " + e.getMessage());
+            System.err.println("===============================\n");
+        }
+    }
+
+    private void sendViaBrevo(String toEmail, String subject, String htmlContent) {
+        try {
+            String fromAddr = (senderEmail != null && !senderEmail.isBlank()) ? senderEmail : "sathish.r.dev1610@gmail.com";
+            Map<String, Object> payload = Map.of(
+                    "sender", Map.of("name", "Identity Vault", "email", fromAddr),
+                    "to", List.of(Map.of("email", toEmail)),
+                    "subject", subject,
+                    "htmlContent", htmlContent);
+
+            String json = objectMapper.writeValueAsString(payload);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create("https://api.brevo.com/v3/smtp/email"))
+                    .header("accept", "application/json")
+                    .header("content-type", "application/json")
+                    .header("api-key", brevoApiKey)
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+
+            HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() >= 200 && response.statusCode() < 300) {
+                System.out.println("\n[BREVO EMAIL " + response.statusCode() + " OK] Sent to: " + toEmail + "\n");
+            } else {
+                System.err.println("\n==== BREVO EMAIL FAILURE (" + response.statusCode() + ") ====");
+                System.err.println(response.body());
+                System.err.println("==========================================\n");
+            }
+        } catch (Exception e) {
+            System.err.println("\n==== BREVO EMAIL EXCEPTION ====");
             System.err.println("Error: " + e.getMessage());
             System.err.println("===============================\n");
         }
@@ -49,7 +109,7 @@ public class EmailNotificationService {
                 "<p style=\"font-size: 15px; color: #94a3b8; line-height: 1.5;\">Your Identity Profile is now officially active and secure.</p>"
                 +
                 "<div style=\"text-align: center; margin: 30px 0;\">" +
-                "<a href=\"http://localhost:5173\" style=\"background-color: #10b981; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; display: inline-block; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);\">Go to Dashboard ➔</a>"
+                "<a href=\"" + frontendBaseUrl.replaceAll("/+$", "") + "\" style=\"background-color: #10b981; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; display: inline-block; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);\">Go to Dashboard ➔</a>"
                 +
                 "</div>" +
                 "<hr style=\"border: 0; border-top: 1px solid #1e293b; margin: 25px 0;\">" +
@@ -74,7 +134,7 @@ public class EmailNotificationService {
                 "<p style=\"font-size: 14px; color: #94a3b8;\">Please log back into the portal and re-upload clearer copies to complete your identity verification.</p>"
                 +
                 "<div style=\"text-align: center; margin: 30px 0;\">" +
-                "<a href=\"http://localhost:5173\" style=\"background-color: #ef4444; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; display: inline-block; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);\">Upload New Document ➔</a>"
+                "<a href=\"" + frontendBaseUrl.replaceAll("/+$", "") + "\" style=\"background-color: #ef4444; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-size: 16px; font-weight: bold; display: inline-block; box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4);\">Upload New Document ➔</a>"
                 +
                 "</div>" +
                 "<hr style=\"border: 0; border-top: 1px solid #1e293b; margin: 25px 0;\">" +
