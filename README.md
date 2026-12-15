@@ -3,8 +3,13 @@
 
   <br /><br />
 
+  <a href="https://identity-vault-beta.vercel.app/">
+    <img src=".github/live-btn.svg" alt="Launch Live App" width="380" />
+  </a>
+
+  <br /><br />
+
   <p>
-    <a href="https://identity-vault-beta.vercel.app/"><img src="https://img.shields.io/badge/Live_App-identity--vault--beta.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" /></a>
     <a href="https://identity-vault-4r14.onrender.com"><img src="https://img.shields.io/badge/Backend_API-Render_Docker-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render Backend" /></a>
     <img src="https://img.shields.io/badge/Spring_Boot-3.2.4_(Java_21)-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
     <img src="https://img.shields.io/badge/React-19_%2B_Vite_8-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />

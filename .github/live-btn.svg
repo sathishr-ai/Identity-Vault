@@ -1,0 +1,24 @@
+<svg width="420" height="58" viewBox="0 0 420 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="btnBg" x1="0" y1="0" x2="420" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="50%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+    <linearGradient id="btnBorder" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="416" height="54" rx="27" fill="url(#btnBg)" stroke="url(#btnBorder)" stroke-width="2" />
+
+  <!-- Live green pulse dot -->
+  <circle cx="38" cy="29" r="7" fill="#6EE7B7" opacity="0.35" />
+  <circle cx="38" cy="29" r="4.5" fill="#A7F3D0" />
+
+  <!-- Button Label -->
+  <text x="215" y="34" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="0.8">
+    LAUNCH LIVE APP  •  VERCEL  ➔
+  </text>
+</svg>
