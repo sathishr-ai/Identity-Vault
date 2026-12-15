@@ -1,276 +1,161 @@
 <div align="center">
-  <img src="https://img.shields.io/badge/Security-SOC2_Compliant-emerald?style=for-the-badge&logo=security" alt="SOC2" />
-  <img src="https://img.shields.io/badge/Architecture-Spring_Boot_21-blue?style=for-the-badge&logo=spring" alt="Spring" />
-  <img src="https://img.shields.io/badge/Frontend-React_18-cyan?style=for-the-badge&logo=react" alt="React" />
-  <img src="https://img.shields.io/badge/Database-PostgreSQL_15-336791?style=for-the-badge&logo=postgresql" alt="PostgreSQL" />
-  
-  <br />
-  <br />
 
-  # 🛡️ Identity Vault Enterprise
-  **Next-Generation Blockchain Identity & Automated KYC Verification Platform**
+  <img src="https://img.shields.io/badge/Live_App-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Backend-Render_Docker-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render" />
+  <img src="https://img.shields.io/badge/Spring_Boot-3.2.4_(Java_21)-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/React-19_%2B_Vite_8-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Database-Supabase_PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+
+  <br /><br />
+
+  # 🛡️ Identity Vault
+  ### Blockchain-Backed Digital Identity & Automated KYC Verification Platform
 
   <p align="center">
-    Identity Vault is a production-grade, cryptographically secure digital identity management platform designed for enterprise organizations. It unifies user onboarding, automated document verification, Role-Based Access Control (RBAC), and blockchain-ledger auditing into a single seamless portal.
+    A full-stack, cryptographically verifiable digital identity platform that unifies user onboarding, document KYC verification, Google OAuth2 &amp; OTP authentication, QR credential scanning, and immutable blockchain-style audit logging.
   </p>
+
+  <p align="center">
+    <a href="https://identity-vault-beta.vercel.app"><strong>🌐 Live Web App</strong></a>
+    &nbsp;•&nbsp;
+    <a href="https://identity-vault-4r14.onrender.com"><strong>⚡ Backend API</strong></a>
+    &nbsp;•&nbsp;
+    <a href="#-quick-start"><strong>🚀 Quick Start</strong></a>
+    &nbsp;•&nbsp;
+    <a href="#-cloud-deployment"><strong>☁️ Deployment</strong></a>
+  </p>
+
 </div>
 
 ---
 
-## 📑 Table of Contents
-1. [Core Capabilities](#-core-capabilities)
-2. [System Architecture](#-system-architecture)
-3. [Technology Stack](#-technology-stack)
-4. [Enterprise Security & RBAC](#-enterprise-security--rbac)
-5. [Database Schema](#-database-schema)
-6. [API Architecture & Endpoints](#-api-architecture--endpoints)
-7. [Local Development Setup](#-local-development-setup)
-8. [Configuration & Environment](#-configuration--environment)
-9. [Deployment Strategy](#-deployment-strategy)
-10. [CI/CD Pipeline](#-cicd-pipeline)
-11. [License](#-license)
+## ✨ Key Features
 
----
-
-## 🚀 Core Capabilities
-
-### 1. Cryptographic Identity Management
-- **W3C Decentralized Identifiers (DID):** Utilizes cryptographic identity generation based on the W3C DID Core specification, ensuring universally unique and computationally verifiable digital personas.
-- **Immutable Audit Trails:** All verification events, approvals, and data mutations are strictly hashed and appended to a digital ledger, making historical alteration mathematically impossible without breaking subsequent block hashes.
-
-### 2. Multi-Persona Dashboard Experience
-Depending on the JWT claims presented upon authentication, the UI dynamically re-renders to strictly route the user:
-- **Consumer Portal (`USER`):** Upload standard government ID documents, instantly track verification progress, and securely output custom JSON Web Token (JWT) proofs to third-party institutions.
-- **Verification Portal (`VERIFIER`):** Live queue monitoring, specialized UI to ingest OCR/Blockchain validation algorithms, and one-click manual overrides for flagged items with permanent audit receipt generation.
-- **Governance Portal (`ADMIN`):** Macro-level insights, KPI aggregation, real-time threat neutralization capabilities, and global account suspension switches.
-
-### 3. Automated KYC Document Processing
-- **Blob Storage:** Direct connection to Supabase S3-compatible cloud buckets for secure, isolated document hosting.
-- **Status Lifecycle:** Granular status state machine migrating users from `<Pending>` to `<Verified>` or `<Rejected>` based on structural hash integrity.
+| Area | Highlights |
+| :--- | :--- |
+| **🔐 Multi-Factor & OAuth2 Auth** | JWT stateless authentication (`BCrypt`), Google OAuth2 SSO, email OTP verification & password reset via **Brevo HTTPS API** (with SMTP fallback). |
+| **🪪 Decentralized Identity (DID)** | Generates unique W3C-style Decentralized Identifiers (`BID-2024-...`) and hashes identity events onto an immutable, tamper-evident block chain. |
+| **👥 Role-Based Portals** | Dedicated dashboards for **Users** (upload IDs, track status, share QR credentials), **Verifiers** (live review queue, QR scan verification), and **Admins** (KPI analytics, user governance, audit logs). |
+| **📄 Document Vault & PDF Reports** | Encrypted cloud document uploads backed by **Supabase Storage**, interactive document viewer, and downloadable **jsPDF / OpenPDF** verification certificates. |
+| **📱 Progressive Web App (PWA)** | Installable React + Vite PWA with responsive Tailwind CSS v4 UI, interactive Recharts analytics, and live QR code generation/scanning. |
 
 ---
 
 ## 🏗 System Architecture
 
-The overarching system utilizes a completely decoupled Client-Server model to scale the API completely independently of the visual presentation layers.
-
 ```mermaid
-graph TD
-    UI[Frontend: React / Vite App] -->|HTTPS / REST API / Bearer JWT| G[API Gateway / Spring Security]
+flowchart LR
+    Client["React 19 + Vite PWA<br/>(Vercel)"] -->|HTTPS REST + Bearer JWT| Security["Spring Security 6<br/>& OAuth2 / JWT Filter"]
     
-    subgraph Spring Boot Backend
-        G --> C[Controllers]
-        C --> S[Services Layer]
-        
-        S -->|Auth Logic| UDS[User Details Service]
-        S -->|Image Handling| Supa[Supabase Storage Service]
-        S -->|Hash Algorithms| BS[Blockchain Engine]
-        
-        UDS --> R[JPA Repositories]
-        Supa --> R
-        BS --> R
+    subgraph Backend ["Spring Boot 3.2.4 (Render Docker)"]
+        Security --> Controllers["REST Controllers"]
+        Controllers --> Services["Business, Blockchain<br/>& PDF Services"]
+        Services --> Mail["Brevo HTTPS API<br/>/ Gmail SMTP"]
     end
-    
-    R -->|Hibernate / TCP 6543| DB[(PostgreSQL Cloud Database)]
-    Supa -->|HTTPS/S3 API| Storage[(Encrypted File Buckets)]
+
+    Services -->|JPA / HikariCP| DB[("Supabase PostgreSQL")]
+    Services -->|REST Storage API| Bucket[("Supabase Storage Bucket")]
 ```
 
 ---
 
-## 🛠 Technology Stack
+## 🛠 Tech Stack
 
-### Frontend (User Interface)
-- **Framework:** React 18 / TypeScript
-- **Bundler:** Vite 5 (For HMR and optimized production builds)
-- **Styling:** Tailwind CSS 3 (Utility-first, responsive, dark-mode native)
-- **Icons:** Lucide React (Consistently weighted SVG injection)
-- **Charting:** Recharts (For Admin KPI visualizations)
+<details open>
+<summary><strong>Frontend, Backend &amp; Cloud Infrastructure</strong></summary>
 
-### Backend (The Gateway)
-- **Framework:** Java 21 / Spring Boot 3
-- **Data Access:** Spring Data JPA / Hibernate 6
-- **Security:** Spring Security 6 / Custom JWT Filters (Stateless Auth)
-- **Storage:** Supabase Storage Object integration / Java `HttpClient`
+- **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS 4, Recharts 3, Lucide Icons, `qrcode.react`, `html5-qrcode`, `jspdf`, `vite-plugin-pwa`
+- **Backend:** Java 21, Spring Boot 3.2.4, Spring Security 6, Spring Data JPA / Hibernate 6, OAuth2 Client, OpenPDF
+- **Database & Storage:** PostgreSQL (Supabase Pooler) + Supabase Storage Buckets
+- **Email Delivery:** Brevo Transactional Email API (HTTPS) + Spring Mail SMTP fallback
+- **Hosting:** Vercel (Frontend) + Render Docker (Backend)
 
-### Infrastructure
-- **Database:** PostgreSQL (Hosted via Supabase)
-- **Connection Pooling:** PgBouncer (For stateless cloud limits bypass)
+</details>
 
 ---
 
-## 🔐 Enterprise Security & RBAC
+## 📁 Project Structure
 
-Identity Vault operates on a strictly Zero-Trust architecture. 
-
-### Role-Based Access Control (RBAC) Matrix
-
-| Endpoint / Action | `USER` | `VERIFIER` | `ADMIN` |
-|------------------|--------|------------|---------|
-| `GET /api/v1/user/me` | ✅ | ✅ | ✅ |
-| `POST /api/v1/auth/login` | ✅ | ✅ | ✅ |
-| `GET /api/v1/documents/*` | Self Only | ✅ All | ✅ All |
-| `PUT /api/v1/verify/reject`| ❌ | ✅ | ✅ |
-| `DELETE /api/v1/verify/*` | ❌ | ✅ Own | ✅ All |
-| `GET /api/v1/admin/logs` | ❌ | ❌ | ✅ |
-
-### JWT Lifecycle
-1. Client submits strictly validated email/password payloads to login endpoint.
-2. Spring Security `AuthenticationManager` hashes the password using `BCryptPasswordEncoder` and performs timing-attack resistant comparisons.
-3. Upon success, `JwtTokenUtil` signs an asymmetrical JWT payload encoding the primary Database UUID and specific String-based roles (`ROLE_VERIFIER`, etc.) valid for precisely 120 minutes.
-4. React caches this in memory/localStorage and attaches it to the `Authorization: Bearer <TOKEN>` header of every subsequent `fetch` interceptor.
-
----
-
-## 🗄 Database Schema
-
-The relational structure is heavily normalized to eliminate data redundancy and enforce strict cascading constraints.
-
-```mermaid
-erDiagram
-    Users ||--o{ Documents : uploads
-    Users ||--o{ IdentityRecords : possesses
-    Users ||--o{ VerificationHistory : acts_as_verifier
-    Users ||--o{ AuditLogs : triggers
-    
-    Users {
-        bigint id PK
-        string email UK
-        string password
-        string name
-        string role
-        string status
-        boolean enabled
-    }
-
-    Documents {
-        bigint id PK
-        bigint user_id FK
-        string document_type
-        string name
-        string storage_url
-        datetime uploaded_at
-        datetime expiry_date
-    }
-
-    IdentityRecords {
-        bigint id PK
-        bigint user_id FK
-        string address
-        string metadata_uri
-        datetime issued_at
-    }
-
-    BlockchainBlock {
-        bigint id PK
-        string current_hash
-        string previous_hash
-        string data_payload
-        datetime timestamp
-    }
+```text
+Identity-Vault/
+├── src/                        # React + TypeScript frontend
+│   ├── components/             # Layout, Charts, UI primitives
+│   ├── screens/                # Auth, User, Verifier & Admin portals
+│   ├── service/                # API client & env-aware URL resolver
+│   └── context/                # Global dialog & UI state
+├── backend/                    # Spring Boot 3 (Java 21) API
+│   ├── src/main/java/          # Controllers, Services, Models, Security & Blockchain
+│   ├── src/main/resources/     # application.properties.example (env-driven)
+│   ├── Dockerfile              # Multi-stage Maven + Temurin 21 JRE image
+│   └── pom.xml
+├── vercel.json                 # Vercel SPA routing & build config
+└── .env.example                # Frontend environment template
 ```
 
 ---
 
-## 🔌 API Architecture & Endpoints
+## 🚀 Quick Start
 
-All endpoints assume the standard prefix of `http://localhost:8080/api/v1`. The API conforms strictly to RESTful resource-oriented paradigms. 
+### Prerequisites
+- **Node.js 20+** and **npm**
+- **Java 21** and **Maven 3.9+**
 
-### Authentication
-* `POST /auth/register` - Instantiate a new `USER` entity.
-* `POST /auth/login` - Exchange credentials for a stateless JWT.
-
-### Dashboard Core
-* `GET /user/me` - Fetch the heavily nested identity/document tree of the authenticated principal.
-* `GET /user/statistics` - Retrieve specific UI KPI metric parameters (Pending counts, verified counts, etc).
-
-### Document Management
-* `POST /documents/upload` - Securely stream `multipart/form-data` to the Java server, which proxies byte arrays sequentially to the Supabase Cloud Bucket and inserts the resulting public URL directly into PostgreSQL.
-
-### Verifier Engine
-* `GET /verify/pending` - Returns all documents lacking explicit approvals.
-* `POST /verify/approve/{id}` - Commits a cryptographic seal to the block graph and marks documents as `VERIFIED`.
-* `DELETE /verify/history/{id}` - Highly restricted capability to safely remove historical artifacts without breaking blockchain linkage algorithms.
-
----
-
-## 💻 Local Development Setup
-
-To replicate the cloud environment on your local machine, ensure you have **Java 21** and **Node.js 20+** installed.
-
-### 1. Clone the Source
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/identity-vault.git
-cd identity-vault
+git clone https://github.com/sathishr-ai/Identity-Vault.git
+cd Identity-Vault
 ```
 
-### 2. Spring Boot Backend Configuration
-The backend requires connection parameters exclusively passed through standard environment variables or `application.properties`.
-
-Navigate to the backend:
+### 2. Configure & Run the Backend
 ```bash
 cd backend
+cp src/main/resources/application.properties.example src/main/resources/application.properties
+# Fill in your PostgreSQL/Supabase, JWT, Google OAuth2, and Mail/Brevo credentials
+mvn spring-boot:run
 ```
-*(Optional)* Add your Supabase strings to `application.properties`:
-```properties
-spring.datasource.url=jdbc:postgresql://<POOLER_ADDRESS>:5432/postgres?sslmode=require
-spring.datasource.username=postgres.<PROJECT_ID>
-spring.datasource.password=<SECURE_PASS>
-supabase.url=https://<PROJECT_ID>.supabase.co
-supabase.key=<SERVICE_ROLE_KEY>
-```
-Compile and start the internal embedded Tomcat server:
-```bash
-mvn clean install
-java -jar target/platform-1.0.0.jar
-# (Alternatively, run directly from cp if using rapid extracted deployment)
-```
+The API starts on `http://localhost:8080`.
 
-### 3. Vite React Frontend Configuration
-Open a completely separate terminal in the root `/identity-vault` directory.
+### 3. Configure & Run the Frontend
 ```bash
-# Install NPM dependencies
+# From the project root
+cp .env.example .env
 npm install
-
-# Start the Vite HMR Server
 npm run dev
 ```
-The client natively listens on port `5173` and proxies all unknown `/api` requests invisibly to port `8080` to completely circumvent Cross-Origin Resource Sharing (CORS) exceptions during local development phase.
+The web app starts on `http://localhost:8443`.
 
 ---
 
-## ⚙️ Configuration & Environment
+## ☁️ Cloud Deployment
 
-The application embraces Twelve-Factor App methodology by externalizing fundamental configuration out of the codebase. 
+<details>
+<summary><strong>Production Architecture (Vercel + Render + Supabase)</strong></summary>
 
-| Variable | Scope | Description |
-|----------|-------|-------------|
-| `JWT_SECRET` | Backend | Minimum 256-bit cryptographic signing key |
-| `SPRING_DATASOURCE_URL` | Backend | PgBouncer or direct PostgreSQL TCP port string |
-| `VITE_API_BASE_URL` | Frontend | Runtime switch to redirect React away from `localhost` |
+1. **Backend (Render — Docker)**
+   - Root Directory: `backend` | Runtime: `Docker`
+   - Environment Variables: `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_BUCKET`, `JWT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `APP_FRONTEND_URL`, `BREVO_API_KEY`, `MAIL_USERNAME`.
+2. **Frontend (Vercel — Vite)**
+   - Root Directory: `.` | Build Command: `npm run build` | Output: `dist`
+   - Environment Variable: `VITE_API_BASE_URL=https://<your-backend-url>`
+3. **Google Cloud Console**
+   - Add `https://<your-backend-url>/login/oauth2/code/google` to **Authorized redirect URIs**.
 
----
-
-## ☁️ Deployment Strategy
-
-Identity Vault's decoupled structure allows the lowest possible hosting footprint. 
-
-- **Frontend (Vercel):** The `.jsx`/`.tsx` files compile down to pure static HTML/CSS/JS bundles. These distribute to Vercel's Edge Network instantly for millisecond TTFB (Time To First Byte).
-- **Backend (Render.com / Railway):** Standard Docker-based JVM execution. The `pom.xml` handles the lifecycle. No customized deployment scripts required.
-- **Database (Supabase):** Exposes pooler ports to seamlessly handle thousands of concurrent backend queries without exhausting connection limits.
-
-To deploy fully: set `VITE_API_BASE_URL=https://your-java-backend.onrender.com/api/v1` actively inside your Vercel project environment settings.
+</details>
 
 ---
 
-## 🔄 CI/CD Pipeline
-Continuous Integration methodology dictates strict code cleanliness rules:
-1. `npm run typecheck` prevents structural drift.
-2. `maven checkstyle:check` ensures formatting compliance. 
-3. Pushes to `main` instantly trigger Vercel to rebuild and re-execute static asset delivery worldwide.
+## 🔐 Role-Based Access Control (RBAC)
+
+| Capability | `USER` | `VERIFIER` | `ADMIN` |
+| :--- | :---: | :---: | :---: |
+| Register / Login / Google OAuth2 / OTP | ✅ | ✅ | ✅ |
+| Upload Identity Documents & View Own Profile | ✅ | ✅ | ✅ |
+| Generate & Share QR Verification Pass | ✅ | ✅ | ✅ |
+| Scan QR & Approve / Reject Pending KYC | ❌ | ✅ | ✅ |
+| View Platform Analytics, Audit Logs & Manage Users | ❌ | ❌ | ✅ |
 
 ---
 
-## 📄 License
-Copyright (c) 2024 Identity Vault Inc.
-Strictly proprietary. All rights reserved. Do not distribute without explicit consent. 
-Designed heavily around SOC 2 Type II controls.
+<div align="center">
+  Built with ❤️ by <a href="https://github.com/sathishr-ai"><strong>Sathish R</strong></a>
+</div>
