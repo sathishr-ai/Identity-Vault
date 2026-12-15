@@ -1,5 +1,7 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=210&section=header&text=Identity%20Vault&fontSize=54&fontColor=FFFFFF&fontAlignY=38&desc=Blockchain-Backed%20Digital%20Identity%20%26%20KYC%20Verification%20Platform&descAlignY=62&descSize=16" alt="Identity Vault Banner" width="100%" />
+  <img src=".github/banner.svg" alt="Identity Vault Banner" width="100%" />
+
+  <br /><br />
 
   <p>
     <a href="https://identity-vault-beta.vercel.app/"><img src="https://img.shields.io/badge/Live_App-identity--vault--beta.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" /></a>
@@ -159,5 +161,4 @@ npm run dev
 
 <div align="center">
   <p>Built with ❤️ by <a href="https://github.com/sathishr-ai"><strong>Sathish R</strong></a></p>
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:1D4ED8,100:06B6D4&height=100&section=footer" alt="Footer" width="100%" />
 </div>

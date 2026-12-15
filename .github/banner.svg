@@ -1,0 +1,53 @@
+<svg width="1200" height="240" viewBox="0 0 1200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="55%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0C4A6E" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="240" rx="16" fill="url(#bg)" />
+  <rect width="1200" height="240" rx="16" fill="url(#glow)" />
+
+  <!-- Subtle grid lines -->
+  <g stroke="#1E293B" stroke-width="1" opacity="0.55">
+    <line x1="0" y1="60" x2="1200" y2="60" />
+    <line x1="0" y1="120" x2="1200" y2="120" />
+    <line x1="0" y1="180" x2="1200" y2="180" />
+    <line x1="200" y1="0" x2="200" y2="240" />
+    <line x1="400" y1="0" x2="400" y2="240" />
+    <line x1="600" y1="0" x2="600" y2="240" />
+    <line x1="800" y1="0" x2="800" y2="240" />
+    <line x1="1000" y1="0" x2="1000" y2="240" />
+  </g>
+
+  <!-- Accent top & bottom border -->
+  <rect x="120" y="1" width="960" height="2" fill="url(#accent)" />
+  <rect x="120" y="237" width="960" height="2" fill="url(#accent)" />
+
+  <!-- Shield icon -->
+  <g transform="translate(566, 30)">
+    <path d="M34 4L60 14V34C60 51 48.8 66.2 34 71C19.2 66.2 8 51 8 34V14L34 4Z" fill="#0EA5E9" fill-opacity="0.18" stroke="#38BDF8" stroke-width="2.5" />
+    <path d="M24 36L31 43L45 28" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="148" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" letter-spacing="0.5">
+    Identity Vault
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="188" text-anchor="middle" fill="#94A3B8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="0.3">
+    Blockchain-Backed Digital Identity &amp; Automated KYC Verification Platform
+  </text>
+</svg>
