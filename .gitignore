@@ -14,8 +14,14 @@ backend/data/
 # Logs and Scratch scripts
 *.log
 *.cjs
+*.class
 backend/*.txt
 backend/*.java
+backend/out.json
+git_files.txt
+AGENTS.md
+CLAUDE.md
+backend/src/main/resources/application.properties
 
 # OS specific
 .DS_Store

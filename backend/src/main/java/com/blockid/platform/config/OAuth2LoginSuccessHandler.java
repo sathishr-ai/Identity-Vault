@@ -5,6 +5,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -25,6 +26,9 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
     @Autowired
     @Lazy
     private UserService userService;
+
+    @Value("${app.frontend-url:http://localhost:8443}")
+    private String frontendBaseUrl;
 
     @Override
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
@@ -70,7 +74,8 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
                 user.getDid() != null ? user.getDid() : "");
 
         String encodedUser = java.net.URLEncoder.encode(userJson, "UTF-8");
-        String frontendUrl = "http://localhost:8443/login?token=" + token + "&user=" + encodedUser;
+        String baseUrl = frontendBaseUrl.replaceAll("/+$", "");
+        String frontendUrl = baseUrl + "/login?token=" + token + "&user=" + encodedUser;
         getRedirectStrategy().sendRedirect(request, response, frontendUrl);
     }
 }

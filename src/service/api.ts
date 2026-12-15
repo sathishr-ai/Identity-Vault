@@ -1,5 +1,19 @@
-const host = window.location.hostname || 'localhost';
-const API_BASE_URL = `http://${host}:8080/api/v1`;
+const host = typeof window !== 'undefined' ? window.location.hostname || 'localhost' : 'localhost';
+const DEFAULT_BACKEND_ORIGIN = `http://${host}:8080`;
+
+export const API_ORIGIN = (
+    import.meta.env.VITE_API_BASE_URL || DEFAULT_BACKEND_ORIGIN
+).replace(/\/+$/, '').replace(/\/api\/v1$/, '');
+
+const API_BASE_URL = `${API_ORIGIN}/api/v1`;
+
+export function resolveBackendUrl(pathOrUrl?: string | null): string {
+    if (!pathOrUrl) return '';
+    if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
+        return pathOrUrl.replace(/^https?:\/\/(localhost|127\.0\.0\.1):8443/, API_ORIGIN);
+    }
+    return `${API_ORIGIN}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+}
 
 export type Role = 'user' | 'admin' | 'verifier';
 

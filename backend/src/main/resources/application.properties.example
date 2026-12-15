@@ -1,0 +1,52 @@
+# Server Configuration
+server.port=${PORT:8080}
+app.frontend-url=${APP_FRONTEND_URL:http://localhost:8443}
+
+# DataSource Configuration (PostgreSQL / Supabase)
+spring.datasource.url=${SPRING_DATASOURCE_URL:}
+spring.datasource.username=${SPRING_DATASOURCE_USERNAME:}
+spring.datasource.password=${SPRING_DATASOURCE_PASSWORD:}
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=false
+
+# H2 console (disable in production if not needed)
+spring.h2.console.enabled=${H2_CONSOLE_ENABLED:false}
+spring.h2.console.path=/h2-console
+
+# File Upload Configuration
+spring.servlet.multipart.max-file-size=5MB
+spring.servlet.multipart.max-request-size=5MB
+
+# Supabase Storage Credentials
+supabase.url=${SUPABASE_URL:}
+supabase.key=${SUPABASE_KEY:}
+supabase.bucket=${SUPABASE_BUCKET:identity-documents}
+
+# JWT Configuration
+jwt.secret=${JWT_SECRET:change-me-in-production-to-a-long-base64-secret}
+jwt.expiration=${JWT_EXPIRATION:86400}
+
+logging.level.org.springframework.security=INFO
+
+# Google OAuth2 Credentials
+spring.security.oauth2.client.registration.google.client-id=${GOOGLE_CLIENT_ID:disabled}
+spring.security.oauth2.client.registration.google.client-secret=${GOOGLE_CLIENT_SECRET:disabled}
+spring.security.oauth2.client.registration.google.redirect-uri=${GOOGLE_REDIRECT_URI:{baseUrl}/login/oauth2/code/{registrationId}}
+spring.security.oauth2.client.registration.google.scope=email,profile
+
+spring.datasource.hikari.maximum-pool-size=3
+spring.datasource.hikari.minimum-idle=1
+
+# Email SMTP Configuration
+spring.mail.host=${MAIL_HOST:smtp.gmail.com}
+spring.mail.port=${MAIL_PORT:587}
+spring.mail.username=${MAIL_USERNAME:}
+spring.mail.password=${MAIL_PASSWORD:}
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+spring.mail.properties.mail.smtp.connectiontimeout=5000
+spring.mail.properties.mail.smtp.timeout=5000
+spring.mail.properties.mail.smtp.writetimeout=5000

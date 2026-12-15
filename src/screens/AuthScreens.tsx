@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Shield, Eye, EyeOff, ArrowRight, Mail, Lock, User, Phone, Check, ChevronLeft, Fingerprint, Zap } from 'lucide-react';
 import { Button, Spinner } from '../components/UIComponents';
 import { useDialog } from '../context/DialogContext';
-import { authApi, setAuthToken, setSavedUser } from '../service/api';
+import { API_ORIGIN, authApi, setAuthToken, setSavedUser } from '../service/api';
 
 type AuthScreen = 'splash' | 'login' | 'register' | 'forgot-password' | 'otp';
 type Role = 'user' | 'admin' | 'verifier';
@@ -299,7 +299,7 @@ export function LoginScreen({ onAuth, onNav }: AuthProps) {
           </div>
 
           <button
-            onClick={() => window.location.href = 'http://localhost:8080/oauth2/authorization/google'}
+            onClick={() => window.location.href = `${API_ORIGIN}/oauth2/authorization/google`}
             className="group relative isolate transform-gpu w-full h-12 rounded-xl text-sm font-medium text-white transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 border border-white/10 hover:bg-white/[0.05]"
             style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
           >
@@ -430,7 +430,7 @@ export function RegisterScreen({ onAuth, onNav }: AuthProps) {
             </div>
 
             <button
-              onClick={() => window.location.href = 'http://localhost:8080/oauth2/authorization/google'}
+              onClick={() => window.location.href = `${API_ORIGIN}/oauth2/authorization/google`}
               className="group relative isolate transform-gpu w-full h-12 rounded-xl text-sm font-medium text-white transition-all duration-300 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-3 border border-white/10 hover:bg-white/[0.05]"
               style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
             >

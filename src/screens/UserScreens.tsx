@@ -9,7 +9,7 @@ import { Card, StatCard, StatusBadge, Button, Input, Toast, SectionHeader, Pagin
 import { useDialog } from '../context/DialogContext';
 import { VerificationAreaChart, MiniSparkline, UserDocumentBarChart } from '../components/Charts';
 import { mockVerificationHistory, mockNotifications } from '../data/mockData';
-import { userApi, authApi, clearAuth, DocumentInfo, getSavedUser } from '../service/api';
+import { userApi, authApi, clearAuth, DocumentInfo, getSavedUser, resolveBackendUrl } from '../service/api';
 import { QRCodeSVG } from 'qrcode.react';
 // ── User Dashboard ─────────────────────────────────────────────────────────────
 export function UserDashboard({ onNav }: { onNav: (s: string) => void }) {
@@ -813,7 +813,7 @@ export function MyDocuments({ onNav }: { onNav: (s: string) => void }) {
       {/* Document Viewer Modal */}
       {viewDocUrl && (() => {
         // Resolve relative URLs to full backend URL
-        const fullUrl = viewDocUrl.startsWith('/') ? `http://127.0.0.1:8080${viewDocUrl}` : viewDocUrl;
+        const fullUrl = resolveBackendUrl(viewDocUrl);
         const isImage = /\.(jpg|jpeg|png|gif|webp)$/i.test(fullUrl);
         return createPortal(
           <div

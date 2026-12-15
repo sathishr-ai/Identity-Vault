@@ -8,7 +8,7 @@ import {
 import { Card, StatCard, StatusBadge, Avatar, Button, Input, Select, Modal, Toast, SectionHeader, Pagination } from '../components/UIComponents';
 import { VerificationAreaChart, ApprovalBarChart, StatusPieChart, UserGrowthLine } from '../components/Charts';
 import { mockUsers, mockBlocks, mockAuditLogs } from '../data/mockData';
-import { adminApi, authApi } from '../service/api';
+import { adminApi, authApi, resolveBackendUrl } from '../service/api';
 import { useDialog } from '../context/DialogContext';
 // ── Admin Dashboard ───────────────────────────────────────────────────────────
 export function AdminDashboard({ onNav }: { onNav: (s: string) => void }) {
@@ -382,9 +382,7 @@ export function PendingRequests({ onNav }: { onNav: (s: string) => void }) {
                 }
                 return pendingDocs.map((doc: any) => {
                   const dec = docDecisions[doc.id] || { action: 'approve', validUntil: validUntilDefault, reason: '' };
-                  const fileUrl = doc.storageUrl?.startsWith('http')
-                    ? doc.storageUrl.replace('localhost:8443', '127.0.0.1:8080')
-                    : `http://127.0.0.1:8080${doc.storageUrl?.startsWith('/') ? '' : '/'}${doc.storageUrl}`;
+                  const fileUrl = resolveBackendUrl(doc.storageUrl);
 
                   return (
                     <div key={doc.id} className={`p-4 rounded-xl border transition-all ${dec.action === 'approve' ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30'}`}>
@@ -715,9 +713,7 @@ export function ApproveReject() {
             <div className="space-y-4">
               {pendingDocs.map((doc: any) => {
                 const dec = docDecisions[doc.id] || { action: 'approve', validUntil: validUntilDefault, reason: '' };
-                const fileUrl = doc.storageUrl?.startsWith('http')
-                  ? doc.storageUrl.replace('localhost:8443', '127.0.0.1:8080')
-                  : `http://127.0.0.1:8080${doc.storageUrl?.startsWith('/') ? '' : '/'}${doc.storageUrl}`;
+                const fileUrl = resolveBackendUrl(doc.storageUrl);
 
                 return (
                   <div key={doc.id} className={`p-4 rounded-xl border transition-all ${dec.action === 'approve' ? 'border-emerald-200 bg-emerald-50/30' : 'border-red-200 bg-red-50/30'}`}>

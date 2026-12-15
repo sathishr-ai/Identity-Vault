@@ -1,0 +1,8 @@
+target/
+data/
+extracted_jar/
+temp_build/
+apache-maven-3.9.6/
+*.log
+*.class
+out.json
