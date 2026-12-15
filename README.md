@@ -1,13 +1,11 @@
 <div align="center">
   <img src=".github/banner.svg" alt="Identity Vault Banner" width="100%" />
 
-  <br /><br />
-
-  <a href="https://identity-vault-beta.vercel.app/">
-    <img src=".github/live-btn.svg" alt="Launch Live App" width="380" />
-  </a>
-
-  <br /><br />
+  <p>
+    <a href="https://identity-vault-beta.vercel.app/">
+      <img src=".github/live-btn.svg" alt="Launch Live App" width="360" />
+    </a>
+  </p>
 
   <p>
     <a href="https://identity-vault-4r14.onrender.com"><img src="https://img.shields.io/badge/Backend_API-Render_Docker-46E3B7?style=for-the-badge&logo=render&logoColor=black" alt="Render Backend" /></a>
